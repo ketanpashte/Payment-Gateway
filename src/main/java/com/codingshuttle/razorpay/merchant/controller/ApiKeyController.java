@@ -42,4 +42,6 @@ public class ApiKeyController {
         apiKeyService.revoke(merchantId,keyId);
         return ResponseEntity.noContent().build();
     }
+
+
 }
