@@ -14,7 +14,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "merchant")
+@Table(name = "merchant" , indexes = {
+        @Index(name = "idx_merchant_status", columnList = "status")
+})
 public class Merchant {
 
     @Id

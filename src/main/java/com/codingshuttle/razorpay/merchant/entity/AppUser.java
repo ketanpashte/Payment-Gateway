@@ -12,7 +12,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "app_user")
+@Table(name = "app_user" , indexes = {
+        @Index(name = "ind_app_user_merchant_id" , columnList = "merchant_id")
+})
 public class AppUser {
 
     @Id

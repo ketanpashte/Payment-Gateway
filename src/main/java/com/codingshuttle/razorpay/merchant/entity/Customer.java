@@ -13,7 +13,10 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-    @Table(name = "customer")
+    @Table(name = "customer" , indexes = {
+            @Index(name = "idx_customer_merchant_id" ,  columnList = "merchant_id"),
+            @Index(name= "idx_customer_email", columnList = "email")
+    })
     public class Customer {
 
         @Id

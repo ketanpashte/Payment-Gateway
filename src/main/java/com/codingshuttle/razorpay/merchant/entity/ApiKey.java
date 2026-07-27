@@ -14,7 +14,9 @@ import java.util.UUID;
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    @Table(name = "api_key")
+    @Table(name = "api_key", indexes = {
+            @Index(name = "ind_api_key_merchant_env", columnList = "merchant_id,environment,enabled")
+    })
     public class ApiKey {
 
         @Id
