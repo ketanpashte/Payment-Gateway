@@ -1,6 +1,7 @@
 package com.codingshuttle.razorpay.merchant.entity;
 
 
+import com.codingshuttle.razorpay.common.entity.BaseEntity;
 import com.codingshuttle.razorpay.common.enums.BusinessType;
 import com.codingshuttle.razorpay.common.enums.MerchantStatus;
 import jakarta.persistence.*;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @Table(name = "merchant" , indexes = {
         @Index(name = "idx_merchant_status", columnList = "status")
 })
-public class Merchant {
+public class Merchant extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
