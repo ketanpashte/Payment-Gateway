@@ -1,5 +1,6 @@
 package com.codingshuttle.razorpay.merchant.entity;
 
+import com.codingshuttle.razorpay.common.entity.BaseEntity;
 import com.codingshuttle.razorpay.common.enums.Environment;
 import jakarta.persistence.*;
 import lombok.*;
@@ -14,8 +15,10 @@ import java.util.UUID;
     @NoArgsConstructor
     @AllArgsConstructor
     @Builder
-    @Table(name = "api_key")
-    public class ApiKey {
+    @Table(name = "api_key", indexes = {
+            @Index(name = "idx_api_key_merchant_env", columnList = "merchant_id,environment,enabled")
+    })
+    public class ApiKey extends BaseEntity {
 
         @Id
         @GeneratedValue(strategy = GenerationType.UUID)
@@ -30,6 +33,9 @@ import java.util.UUID;
 
         @Column(nullable = false, length = 200)
         private String keySecretHash;
+
+        @Column(length = 200)
+        private String previousKeySecretHash;
 
         @Enumerated(EnumType.STRING)
         @Column(nullable = false, length = 10)
